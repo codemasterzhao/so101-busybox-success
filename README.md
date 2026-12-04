@@ -72,16 +72,19 @@ the released weights are the final EMA weights, not a picked checkpoint.
 
 ## Results
 
-Threshold 0, never tuned on the test split. Held-out: 200 episodes of the OOD set, stratified
-by board position × policy × lighting × outcome; the other 800 were trained on. ID val: 250
-episodes of the main set.
+Threshold 0, never tuned on either split.
+
+- **ID (in-distribution):** 250 episodes of the main 5,000-episode set, held out from training and
+  stratified by collection run × outcome. Same board positions, policies and lighting as training.
+- **OOD held-out:** 200 episodes of the OOD set, stratified by board position × policy × lighting ×
+  outcome; the other 800 OOD episodes were trained on.
 
 | split | episodes (success / fail) | success F1 | fail F1 | mean F1 | AUROC | press found within 5 frames |
 |---|---|---|---|---|---|---|
 | OOD held-out | 200 (45 / 155) | 0.864 | 0.962 | 0.913 | 0.981 | 82.5 % |
-| ID val | 250 (121 / 129) | 0.886 | 0.897 | 0.892 | 0.946 | 79.6 % |
+| ID | 250 (121 / 129) | 0.886 | 0.897 | 0.892 | 0.946 | 79.6 % |
 
-"Press found" is the share of the successes whose press the board logged (40 held-out, 103 val)
+"Press found" is the share of the successes whose press the board logged (40 OOD held-out, 103 ID)
 with `onset_frame` within 5 frames of the first logged press frame.
 
 ## Limitations
