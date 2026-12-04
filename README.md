@@ -87,6 +87,23 @@ Threshold 0, never tuned on either split.
 "Press found" is the share of the successes whose press the board logged (40 OOD held-out, 103 ID)
 with `onset_frame` within 5 frames of the first logged press frame.
 
+### Train vs held-out (overfitting check)
+
+Same weights and protocol, scored on an evenly spaced sample of the training episodes of the same
+size as each held-out split. Numbers come from the released package, so the held-out rows can
+differ from the table above by one borderline episode.
+
+| set | split | episodes | success F1 | fail F1 | mean F1 | AUROC | successes without the light found |
+|---|---|---|---|---|---|---|---|
+| ID | train sample | 250 | 0.940 | 0.940 | 0.940 | 0.981 | 87 % |
+| ID | held out | 250 | 0.891 | 0.901 | 0.896 | 0.946 | 61 % |
+| OOD | train sample | 200 | 0.905 | 0.971 | 0.938 | 0.994 | 57 % |
+| OOD | held out | 200 | 0.864 | 0.962 | 0.913 | 0.981 | 40 % |
+
+The gap is moderate (mean F1 −0.04 on ID, −0.03 on OOD) and comes mostly from successes where the
+button light never shows: on training episodes the model has partly memorized them, on new ones
+it misses most of them.
+
 ## Limitations
 
 - Checked only on real recordings of this board with these three cameras. Synthetic or generated
